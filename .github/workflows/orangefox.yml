@@ -22,6 +22,14 @@ jobs:
           git config --global user.email "muhilan408-wq@users.noreply.github.com"
           git config --global color.ui false
 
+      - name: Restore ccache
+        uses: actions/cache@v4
+        with:
+          path: ${{ github.workspace }}/.ccache
+          key: ofox141-rmx5003-ccache-${{ github.run_id }}
+          restore-keys: |
+            ofox141-rmx5003-ccache-
+
       - name: Sync OrangeFox 14.1 (non-root)
         run: |
           mkdir -p "${{ github.workspace }}/OrangeFox_sync"
@@ -36,11 +44,18 @@ jobs:
 
       - name: Build OrangeFox vendor_boot.img
         run: |
+          export USE_CCACHE=1
+          export CCACHE_EXEC=/usr/bin/ccache
+          export CCACHE_DIR="${{ github.workspace }}/.ccache"
+          ccache -M 6G
           cd "${{ github.workspace }}/fox_14.1"
           source build/envsetup.sh
           export ALLOW_MISSING_DEPENDENCIES=true
-          lunch fox_RMX5003-eng
-          mka vendorbootimage
+          REL=$(grep -rhoE 'release_config_map|ap[0-9]a|bp[0-9]a|trunk_staging' build/release vendor/twrp 2>/dev/null | grep -E '^(ap[0-9]a|bp[0-9]a|trunk_staging)$' | sort -u | tail -n 1)
+          REL="${REL:-ap2a}"
+          echo "Using release config: $REL"
+          lunch "fox_RMX5003-${REL}-eng" || lunch "fox_RMX5003-trunk_staging-eng" || lunch "fox_RMX5003-ap1a-eng"
+          mka -j$(nproc --all) vendorbootimage
 
       - name: Upload OrangeFox artifact
         uses: actions/upload-artifact@v4
