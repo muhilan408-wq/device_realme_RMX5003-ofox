@@ -1,0 +1,5 @@
+PRODUCT_MAKEFILES := \
+    $(LOCAL_DIR)/fox_RMX5003.mk
+
+COMMON_LUNCH_CHOICES := \
+    fox_RMX5003-eng
