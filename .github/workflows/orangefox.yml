@@ -10,9 +10,10 @@ jobs:
     steps:
       - name: Free runner disk space and add swap on /mnt
         run: |
-          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/share/swift
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/share/swift /opt/az /usr/local/share/boost
+          sudo apt-get clean
           if [ -d /mnt ] && [ "$(df -Pm /mnt | awk 'NR==2{print $4}')" -gt 10240 ]; then
-            sudo fallocate -l 8G /mnt/swapfile
+            sudo fallocate -l 12G /mnt/swapfile
             sudo chmod 600 /mnt/swapfile
             sudo mkswap /mnt/swapfile
             sudo swapon /mnt/swapfile
@@ -24,6 +25,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y git git-lfs aria2 ccache curl lz4 cpio python3 python-is-python3 bc bison build-essential flex g++-multilib gcc-multilib gnupg gperf imagemagick libncurses5-dev liblz4-tool libsdl1.2-dev libssl-dev libxml2 libxml2-utils rsync schedtool squashfs-tools xsltproc zip zlib1g-dev
+          sudo apt-get clean
           sudo curl -fsSL https://storage.googleapis.com/git-repo-downloads/repo -o /usr/local/bin/repo
           sudo chmod a+rx /usr/local/bin/repo
           git config --global user.name "muhilan408-wq"
@@ -44,6 +46,7 @@ jobs:
           git clone https://gitlab.com/OrangeFox/sync.git "${{ github.workspace }}/OrangeFox_sync/sync"
           cd "${{ github.workspace }}/OrangeFox_sync/sync"
           ./orangefox_sync.sh --branch 14.1 --path "${{ github.workspace }}/fox_14.1"
+          rm -rf "${{ github.workspace }}/fox_14.1/.repo"
 
       - name: Checkout RMX5003 OrangeFox tree
         uses: actions/checkout@v4
@@ -64,7 +67,7 @@ jobs:
           source build/envsetup.sh
           export ALLOW_MISSING_DEPENDENCIES=true
           lunch fox_RMX5003-ap2a-eng
-          mka -j$(nproc --all) vendorbootimage
+          mka -j2 vendorbootimage
 
       - name: Upload OrangeFox artifact
         uses: actions/upload-artifact@v4
@@ -73,3 +76,4 @@ jobs:
           path: |
             fox_14.1/out/target/product/RMX5003/vendor_boot.img
             fox_14.1/out/target/product/RMX5003/OrangeFox*.zip
+
