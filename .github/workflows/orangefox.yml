@@ -35,7 +35,7 @@ jobs:
       - name: Restore ccache
         uses: actions/cache@v4
         with:
-          path: ${{ github.workspace }}/.ccache
+          path: ${{ github.workspace }}/fox_14.1/out/.ccache
           key: ofox141-rmx5003-ccache-${{ github.run_id }}
           restore-keys: |
             ofox141-rmx5003-ccache-
@@ -57,7 +57,7 @@ jobs:
         run: |
           export USE_CCACHE=1
           export CCACHE_EXEC=/usr/bin/ccache
-          export CCACHE_DIR="${{ github.workspace }}/.ccache"
+          export CCACHE_DIR="${{ github.workspace }}/fox_14.1/out/.ccache"
           export GOGC=50
           export GOMEMLIMIT=10GiB
           ccache -M 6G
