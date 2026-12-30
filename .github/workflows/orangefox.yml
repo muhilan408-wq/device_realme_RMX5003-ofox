@@ -23,10 +23,10 @@ jobs:
 
       - name: Install build packages and repo tool
         run: |
-          sudo apt-get update
-          sudo apt-get install -y git git-lfs aria2 ccache curl lz4 cpio python3 python-is-python3 bc bison build-essential flex g++-multilib gcc-multilib gnupg gperf imagemagick libncurses5-dev liblz4-tool libsdl1.2-dev libssl-dev libxml2 libxml2-utils rsync schedtool squashfs-tools xsltproc zip zlib1g-dev
+          sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 update
+          sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 install -y --no-install-recommends git git-lfs aria2 ccache curl lz4 cpio python3 python-is-python3 bc bison build-essential flex g++-multilib gcc-multilib gnupg gperf imagemagick libncurses5-dev liblz4-tool libsdl1.2-dev libssl-dev libxml2 libxml2-utils rsync schedtool squashfs-tools xsltproc zip zlib1g-dev
           sudo apt-get clean
-          sudo curl -fsSL https://storage.googleapis.com/git-repo-downloads/repo -o /usr/local/bin/repo
+          sudo curl -fsSL --retry 3 --connect-timeout 20 --max-time 60 https://storage.googleapis.com/git-repo-downloads/repo -o /usr/local/bin/repo
           sudo chmod a+rx /usr/local/bin/repo
           git config --global user.name "muhilan408-wq"
           git config --global user.email "muhilan408-wq@users.noreply.github.com"
