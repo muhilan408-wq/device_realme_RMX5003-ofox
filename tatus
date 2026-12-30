@@ -1,0 +1,18 @@
+[1mdiff --git a/.github/workflows/orangefox.yml b/.github/workflows/orangefox.yml[m
+[1mindex f98d780..44b632a 100644[m
+[1m--- a/.github/workflows/orangefox.yml[m
+[1m+++ b/.github/workflows/orangefox.yml[m
+[36m@@ -23,10 +23,10 @@[m [mjobs:[m
+ [m
+       - name: Install build packages and repo tool[m
+         run: |[m
+[31m-          sudo apt-get update[m
+[31m-          sudo apt-get install -y git git-lfs aria2 ccache curl lz4 cpio python3 python-is-python3 bc bison build-essential flex g++-multilib gcc-multilib gnupg gperf imagemagick libncurses5-dev liblz4-tool libsdl1.2-dev libssl-dev libxml2 libxml2-utils rsync schedtool squashfs-tools xsltproc zip zlib1g-dev[m
+[32m+[m[32m          sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 update[m
+[32m+[m[32m          sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 install -y --no-install-recommends git git-lfs aria2 ccache curl lz4 cpio python3 python-is-python3 bc bison build-essential flex g++-multilib gcc-multilib gnupg gperf imagemagick libncurses5-dev liblz4-tool libsdl1.2-dev libssl-dev libxml2 libxml2-utils rsync schedtool squashfs-tools xsltproc zip zlib1g-dev[m
+           sudo apt-get clean[m
+[31m-          sudo curl -fsSL https://storage.googleapis.com/git-repo-downloads/repo -o /usr/local/bin/repo[m
+[32m+[m[32m          sudo curl -fsSL --retry 3 --connect-timeout 20 --max-time 60 https://storage.googleapis.com/git-repo-downloads/repo -o /usr/local/bin/repo[m
+           sudo chmod a+rx /usr/local/bin/repo[m
+           git config --global user.name "muhilan408-wq"[m
+           git config --global user.email "muhilan408-wq@users.noreply.github.com"[m
