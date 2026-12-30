@@ -67,6 +67,10 @@ jobs:
           source build/envsetup.sh
           export ALLOW_MISSING_DEPENDENCIES=true
           lunch fox_RMX5003-ap2a-eng
+          sed -i 's|--exclude=sdcard|--exclude=sdcard --exclude=/root/vendor|g' build/make/core/Makefile
+          mkdir -p out/target/product/RMX5003/vendor_ramdisk
+          sed -i "s/--exclude=sdcard/--exclude=sdcard --exclude=\/root\/vendor/g" build/make/core/Makefile
+          mkdir -p out/target/product/RMX5003/vendor_ramdisk
           mka -j2 vendorbootimage
 
       - name: Upload OrangeFox artifact
