@@ -47,3 +47,6 @@ TW_EXTRA_LANGUAGES := true
 TW_LOAD_VENDOR_MODULES := "buildvariant.ko oplusboot.ko oplus_bsp_boot_projectinfo.ko device_info.ko olc.ko oplus_bsp_fw_update.ko mtk_disp_notify.ko mtk_boot_common.ko oplus_bsp_tp_custom.ko oplus_bsp_tp_notify.ko oplus_bsp_tp_common.ko oplus_bsp_tp_focal_common.ko oplus_bsp_tp_ft3683g.ko oplus_hbp_core.ko oplus_ft3683g.ko"
 
 BOARD_KERNEL_IMAGE_NAME := Image
+
+TARGET_NO_KERNEL := true
+PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
