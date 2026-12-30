@@ -15,3 +15,4 @@ AB_OTA_PARTITIONS += \
     vendor \
     vendor_boot \
     vendor_dlkm
+PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false

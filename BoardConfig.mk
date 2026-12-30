@@ -49,4 +49,3 @@ TW_LOAD_VENDOR_MODULES := "buildvariant.ko oplusboot.ko oplus_bsp_boot_projectin
 BOARD_KERNEL_IMAGE_NAME := Image
 
 TARGET_NO_KERNEL := true
-PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
